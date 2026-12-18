@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Pattern Assignment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f4f7fb; }
+    .assignment-card { max-width: 850px; }
+    pre { min-height: 180px; white-space: pre; overflow: auto; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <main class="container py-5">
+    <section class="card assignment-card mx-auto border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <h1 class="h2">7. Pattern Assignment</h1>
+        <p class="text-secondary">Choose a task and number of rows, then click <strong>Print Pattern</strong>.</p>
+        <div class="row g-3 align-items-end mb-4">
+          <div class="col-md-8">
+            <label for="pattern" class="form-label">Pattern task</label>
+            <select id="pattern" class="form-select">
+              <option value="square">Task 1: Print a Square of Stars</option>
+              <option value="rightTriangle">Task 2: Print a Right-Angled Triangle</option>
+              <option value="invertedTriangle">Task 3: Print an Inverted Triangle</option>
+              <option value="pyramid">Task 4: Print a Pyramid</option>
+              <option value="diamond">Task 5: Print a Diamond</option>
+              <option value="numberPyramid">Task 6: Number Pyramid</option>
+              <option value="pascalsTriangle">Task 7: Pascal’s Triangle</option>
+              <option value="hollowSquare">Task 8: Hollow Square</option>
+              <option value="hourglass">Task 9: Hourglass Pattern</option>
+              <option value="zigzag">Task 10: Zig-Zag Pattern</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="rows" class="form-label">Rows / size (1–20)</label>
+            <input id="rows" class="form-control" type="number" min="1" max="20" value="5">
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button id="printButton" class="btn btn-primary">Print Pattern</button>
+            <button id="clearButton" class="btn btn-outline-secondary">Clear</button>
+          </div>
+        </div>
+        <h2 class="h5">Output</h2>
+        <pre id="output" class="bg-dark text-light rounded p-3 mb-0" aria-live="polite">Your pattern will appear here.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const patternSelect = document.getElementById("pattern");
+    const rowsInput = document.getElementById("rows");
+    const output = document.getElementById("output");
+
+    function printSquare(n) {
+      return Array(n).fill("* ".repeat(n).trimEnd()).join("\n");
+    }
+
+    function printRightTriangle(n) {
+      const lines = [];
+      for (let row = 1; row <= n; row++) lines.push("* ".repeat(row).trimEnd());
+      return lines.join("\n");
+    }
+
+    function printInvertedTriangle(n) {
+      const lines = [];
+      for (let row = n; row >= 1; row--) lines.push("* ".repeat(row).trimEnd());
+      return lines.join("\n");
+    }
+
+    function printPyramid(n) {
+      const lines = [];
+      for (let row = 1; row <= n; row++) {
+        lines.push(" ".repeat(n - row) + "* ".repeat(row).trimEnd());
+      }
+      return lines.join("\n");
+    }
+
+    function printDiamond(n) {
+      const lines = [];
+      for (let row = 1; row <= n; row++) {
+        lines.push(" ".repeat(n - row) + "* ".repeat(row).trimEnd());
+      }
+      for (let row = n - 1; row >= 1; row--) {
+        lines.push(" ".repeat(n - row) + "* ".repeat(row).trimEnd());
+      }
+      return lines.join("\n");
+    }
+
+    function printNumberPyramid(n) {
+      const lines = [];
+      for (let row = 1; row <= n; row++) {
+        const values = [];
+        for (let number = 1; number <= row; number++) values.push(number);
+        lines.push(" ".repeat(n - row) + values.join(" "));
+      }
+      return lines.join("\n");
+    }
+
+    function printPascalsTriangle(n) {
+      const lines = [];
+      let values = [1];
+      for (let row = 0; row < n; row++) {
+        lines.push(" ".repeat(n - row - 1) + values.join(" "));
+        const next = [1];
+        for (let i = 0; i < values.length - 1; i++) next.push(values[i] + values[i + 1]);
+        next.push(1);
+        values = next;
+      }
+      return lines.join("\n");
+    }
+
+    function printHollowSquare(n) {
+      const lines = [];
+      for (let row = 0; row < n; row++) {
+        if (row === 0 || row === n - 1 || n <= 2) lines.push("* ".repeat(n).trimEnd());
+        else lines.push("* " + "  ".repeat(n - 2) + "*");
+      }
+      return lines.join("\n");
+    }
+
+    function printHourglass(n) {
+      const lines = [];
+      for (let row = n; row >= 1; row--) {
+        lines.push(" ".repeat(n - row) + "* ".repeat(row).trimEnd());
+      }
+      for (let row = 2; row <= n; row++) {
+        lines.push(" ".repeat(n - row) + "* ".repeat(row).trimEnd());
+      }
+      return lines.join("\n");
+    }
+
+    // Prints a three-line zig-zag using n peaks.
+    function printZigZag(n) {
+      const width = 4 * n + 1;
+      const lines = [[], [], []];
+      for (let column = 0; column < width; column++) {
+        const position = column % 4;
+        if (position === 0) lines[2].push("*");
+        else if (position === 2) lines[0].push("*");
+        else if (position === 1 || position === 3) lines[1].push("*");
+        else lines[0].push(" ");
+      }
+      // Build fixed-width rows so the diagonal alignment is preserved.
+      const grid = Array.from({ length: 3 }, () => Array(width).fill(" "));
+      for (let column = 0; column < width; column++) {
+        const position = column % 4;
+        if (position === 0) grid[2][column] = "*";
+        else if (position === 2) grid[0][column] = "*";
+        else grid[1][column] = "*";
+      }
+      return grid.map(line => line.join("").trimEnd()).join("\n");
+    }
+
+    const printers = {
+      square: printSquare,
+      rightTriangle: printRightTriangle,
+      invertedTriangle: printInvertedTriangle,
+      pyramid: printPyramid,
+      diamond: printDiamond,
+      numberPyramid: printNumberPyramid,
+      pascalsTriangle: printPascalsTriangle,
+      hollowSquare: printHollowSquare,
+      hourglass: printHourglass,
+      zigzag: printZigZag
+    };
+
+    document.getElementById("printButton").addEventListener("click", () => {
+      const n = Number(rowsInput.value);
+      if (!Number.isInteger(n) || n < 1 || n > 20) {
+        output.textContent = "Please enter a whole number from 1 to 20.";
+        return;
+      }
+      output.textContent = printers[patternSelect.value](n);
+    });
+
+    document.getElementById("clearButton").addEventListener("click", () => {
+      output.textContent = "Your pattern will appear here.";
+    });
+  </script>
+</body>
+</html>
